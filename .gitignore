@@ -1,0 +1,109 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Dependencies (frontend + backend)
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+**/dist/
+dist-ssr/
+coverage/
+**/.next/
+**/.nuxt/
+**/.cache/
+*.local
+
+# Environment variables
+.env
+.env.local
+.env.backup
+.env.*.local
+.env.backup
+**/.env
+**/.env.local
+**/.env.*.local
+**/.env.backup
+Lane-VC-Backend/.env
+Lane-VC-Backend/.env.backup
+
+# Cache
+.vite
+.cache
+.parcel-cache
+.turbo
+.eslintcache
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Testing
+test-supabase.js
+db-cli.js
+**/__tests__/**
+**/__mocks__/**
+**/*.test.js
+**/*.test.jsx
+**/*.test.ts
+**/*.test.tsx
+**/*.spec.js
+**/*.spec.jsx
+**/*.spec.ts
+**/*.spec.tsx
+coverage/
+**/coverage/
+junit.xml
+.nyc_output/
+__tests__/
+tests/
+**/__tests__/
+**/tests/
+**/*.test.js
+**/*.test.jsx
+**/*.test.ts
+**/*.test.tsx
+**/*.spec.js
+**/*.spec.jsx
+**/*.spec.ts
+**/*.spec.tsx
+**/__snapshots__/
+**/*.snap
+
+# Uploads and runtime artifacts
+Lane-VC-Backend/uploads/
+uploads/
+*.sqlite
+*.db
+*.db-journal
+
+# Local debug and scripts not for commit
+Lane-VC-Backend/test-*.js
+Lane-VC-Backend/debug-*.js
+Lane-VC-Backend/audit-*.js
+Lane-VC-Backend/verify-*.js
+Lane-VC-Backend/check-*.js
+
+# Local reports (do not push)
+COMPLETION_SUMMARY.md
+DATABASE_INTEGRATION_REPORT.md
+NO_HARDCODED_DATA_REPORT.md
+INVESTOR_COUNT_FIX.md
+
+# Temp files
+*.tmp
+*.temp

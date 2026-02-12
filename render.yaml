@@ -1,0 +1,30 @@
+services:
+  - type: static
+    name: lane-vc-frontend
+    env: static
+    plan: free
+    branch: main
+    buildCommand: npm install && npm run build
+    publishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        value: "https://<your-backend-service>.onrender.com/api"
+
+  - type: web
+    name: lane-vc-backend
+    env: node
+    plan: free
+    branch: main
+    buildCommand: cd Lane-VC-Backend && npm install
+    startCommand: cd Lane-VC-Backend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: FRONTEND_URL
+        value: "https://<your-frontend-service>.onrender.com"
+      - key: SUPABASE_URL
+        value: ""
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        value: ""
+      - key: SUPABASE_ANON_KEY
+        value: ""

@@ -1,0 +1,25 @@
+{
+  "name": "lane-vc-backend",
+  "version": "1.0.0",
+  "description": "Lane-VC-Backend ",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "NODE_OPTIONS=--dns-result-order=ipv4first node server.js",
+    "dev": "cross-env NODE_OPTIONS=--dns-result-order=ipv4first nodemon server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.78.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "morgan": "^1.10.1",
+    "multer": "^2.0.2",
+    "nodemon": "^3.1.10"
+  }
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Supabase Connection Test</title>
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+    
+    const supabaseUrl = 'https://hmpysmclsnysxkksthff.supabase.co';
+    const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhtcHlzbWNsc255c3hra3N0aGZmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjIzOTY5NDEsImV4cCI6MjA3Nzk3Mjk0MX0.yXA9ixP4vLQVPh4Q5Ypq1GCnlLRnbMhZ_GGOYl6Omzo';
+    
+    const supabase = createClient(supabaseUrl, supabaseKey);
+    
+    async function testConnection() {
+      console.log('Testing Supabase connection...');
+      try {
+        const { data, error } = await supabase.from('investors').select('count', { count: 'exact', head: true });
+        
+        if (error) {
+          console.error('❌ Error:', error);
+          document.getElementById('result').innerHTML = `<span style="color: red;">❌ Error: ${error.message}</span>`;
+        } else {
+          console.log('✅ Connected successfully!');
+          document.getElementById('result').innerHTML = '<span style="color: green;">✅ Connection successful!</span>';
+        }
+      } catch (err) {
+        console.error('❌ Exception:', err);
+        document.getElementById('result').innerHTML = `<span style="color: red;">❌ Exception: ${err.message}</span>`;
+      }
+    }
+    
+    window.addEventListener('load', testConnection);
+  </script>
+</head>
+<body>
+  <h1>Supabase Connection Test</h1>
+  <div id="result">Testing connection...</div>
+</body>
+</html>

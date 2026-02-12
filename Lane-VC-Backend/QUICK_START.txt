@@ -1,0 +1,75 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                 QUICK START: POPULATE DATABASE                ║
+╚═══════════════════════════════════════════════════════════════╝
+
+📋 EASIEST METHOD: Supabase Dashboard SQL Editor
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Get your user ID:
+   → Login to app: http://localhost:5173
+   → Credentials: user@example.com / 123456
+   
+   → Go to: https://supabase.com/dashboard
+   → SQL Editor → New query
+   → Run: SELECT id FROM auth.users WHERE email = 'user@example.com';
+   → Copy the ID (looks like: a1b2c3d4-e5f6-7890-abcd-ef1234567890)
+
+2. Edit the SQL file:
+   → Open: Lane-VC-Backend/populate-dummy-data.sql
+   → Replace ALL "USER_ID_HERE" with your actual user ID
+   → Save the file
+
+3. Run the SQL:
+   → Copy entire contents of populate-dummy-data.sql
+   → Paste in Supabase SQL Editor
+   → Click "Run"
+   → Should see: Companies: 10, Investors: 13, Documents: 16, Investments: 10
+
+4. Refresh your app:
+   → http://localhost:5173
+   → Dashboard should now show real data!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 WHAT YOU'LL GET:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ 7 Companies (TechVision AI, GreenEnergy, HealthTech, etc.)
+✅ 10 Investors (Sarah Johnson, Michael Chen, Emily Rodriguez, etc.)
+✅ 12 Documents (Financial reports, legal docs, presentations)
+✅ 10 Investments ($1M - $2.5M with equity percentages)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 VERIFY IT WORKED:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+cd Lane-VC-Backend
+node verify-all-data-sources.js
+
+Expected output:
+📄 Documents:  16
+🏢 Companies:  10
+👥 Investors:  13
+💰 Investments: 10
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️  TROUBLESHOOTING:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Issue: "USER_ID_HERE" error
+→ You forgot to replace USER_ID_HERE in the SQL file
+
+Issue: RLS policy error
+→ Use Supabase Dashboard SQL Editor (bypasses RLS)
+
+Issue: No data showing
+→ Refresh browser (Ctrl+F5)
+→ Check backend is running: cd Lane-VC-Backend && node server.js
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📚 FULL GUIDE: Lane-VC-Backend/DATABASE_POPULATION_GUIDE.md
+
+╚═══════════════════════════════════════════════════════════════╝
